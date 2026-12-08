@@ -1,69 +1,113 @@
-import Image from "next/image";
+import Link from "next/link";
+import Shield3D from "@/components/Shield3D";
+
+const features = [
+  { icon: "🧬", title: "Removes only the virus", text: "We cut out the infected code and give your file back repaired. Your photos, documents and scripts stay yours." },
+  { icon: "🛡️", title: "3-layer detection", text: "Known-malware hashes, exact signatures and smart heuristics catch web-shells, droppers, miners and hidden iframes." },
+  { icon: "🔒", title: "Private by design", text: "Files are scanned in memory and thrown away immediately. Nothing is stored or shared." },
+  { icon: "⚡", title: "Instant results", text: "Drag, drop, done. Most files are checked in milliseconds." },
+  { icon: "📊", title: "Your history", text: "Create a free account to keep a record of every scan and every threat removed." },
+  { icon: "💸", title: "100% free", text: "No trials, no ads, no credit card. Protection should be for everyone." },
+];
+
+const platforms = [
+  { name: "Windows", icon: "🪟" },
+  { name: "macOS", icon: "🍎" },
+  { name: "Android", icon: "🤖" },
+  { name: "iPhone & iPad", icon: "📱" },
+  { name: "Linux", icon: "🐧" },
+];
+
+const steps = [
+  { n: "1", title: "Drop your file", text: "Choose any file up to 4 MB from your computer or phone." },
+  { n: "2", title: "We scan it", text: "Our engine checks it against signatures and behaviour rules." },
+  { n: "3", title: "Get it back clean", text: "Download the repaired file. The virus is gone, your data is not." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="mx-auto max-w-6xl px-4">
+      {/* Hero */}
+      <section className="grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <span className="glass inline-flex items-center gap-2 !rounded-full px-4 py-1.5 text-xs text-white/80">
+            <span className="pulse-dot h-2 w-2 rounded-full bg-safe" /> Real-time engine v1.0 · 2026 edition
+          </span>
+          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
+            Kill the virus.
+            <br />
+            <span className="text-gradient">Keep your files.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-5 max-w-lg text-lg text-white/70">
+            VirusGuard 2026 is a free antivirus scanner that safely removes malicious code from your files instead of
+            deleting them — on any device with a browser.
           </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/scan" className="btn-3d text-lg">
+              Scan a file free
+            </Link>
+            <Link href="/register" className="btn-ghost">
+              Create free account
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="flex justify-center">
+          <Shield3D size={300} />
         </div>
-      </main>
+      </section>
+
+      {/* Platforms */}
+      <section className="glass flex flex-wrap items-center justify-center gap-x-10 gap-y-4 px-6 py-6">
+        <span className="text-sm text-white/50">Works on</span>
+        {platforms.map((p) => (
+          <span key={p.name} className="flex items-center gap-2 font-medium">
+            <span className="text-2xl">{p.icon}</span> {p.name}
+          </span>
+        ))}
+      </section>
+
+      {/* Steps */}
+      <section className="py-20">
+        <h2 className="text-center text-3xl font-bold md:text-4xl">
+          Clean in <span className="text-gradient">3 steps</span>
+        </h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {steps.map((s) => (
+            <div key={s.n} className="glass tilt p-6">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-cyan to-violet text-xl font-black text-black shadow-[0_8px_0_#3b1f7a]">
+                {s.n}
+              </div>
+              <h3 className="mt-5 text-xl font-semibold">{s.title}</h3>
+              <p className="mt-2 text-white/65">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="pb-20">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f) => (
+            <div key={f.title} className="glass tilt p-6">
+              <div className="text-3xl">{f.icon}</div>
+              <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
+              <p className="mt-2 text-sm text-white/65">{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Install */}
+      <section className="glass mb-20 p-8 text-center md:p-12">
+        <h2 className="text-2xl font-bold md:text-3xl">Install it like an app</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-white/65">
+          On Android or desktop Chrome/Edge choose <b>Install app</b> from the browser menu. On iPhone/iPad tap{" "}
+          <b>Share → Add to Home Screen</b>. On Mac Safari choose <b>File → Add to Dock</b>.
+        </p>
+        <Link href="/scan" className="btn-3d mt-8">
+          Start scanning now
+        </Link>
+      </section>
     </div>
   );
 }
