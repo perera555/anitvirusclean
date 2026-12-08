@@ -104,12 +104,19 @@ export async function findUserById(id: string) {
 }
 export async function createUser(u: Omit<User, "id" | "createdAt" | "role">) {
   const db = await load();
-  // The very first account becomes the administrator.
+  const email = u.email.toLowerCase();
+  // Admin = the account whose email matches ADMIN_EMAIL.
+  // Only for local development without ADMIN_EMAIL does the first account become admin;
+  // on Vercel that would let a stranger claim admin after storage is reset.
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const isAdmin = adminEmail
+    ? email === adminEmail
+    : process.env.NODE_ENV !== "production" && db.users.length === 0;
   const user: User = {
     ...u,
-    email: u.email.toLowerCase(),
+    email,
     id: newId(),
-    role: db.users.length === 0 ? "admin" : "user",
+    role: isAdmin ? "admin" : "user",
     createdAt: new Date().toISOString(),
   };
   db.users.push(user);
