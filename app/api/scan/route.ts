@@ -1,11 +1,14 @@
 import { currentUser, json } from "@/lib/auth";
 import { addScan, listSignatures } from "@/lib/db";
-import { MAX_FILE_BYTES, scanBuffer } from "@/lib/scanner";
+import { scanBytes } from "@/lib/engine";
+
+/** Stays under Vercel's 4.5 MB request body limit. */
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 /**
- * POST multipart/form-data with one or more "file" fields.
- * Files are scanned in memory and never stored on the server.
- * Anyone can scan for free; signed-in users also get a history.
+ * Server-side scan API: POST multipart/form-data with one or more "file" fields.
+ * The website itself scans on the user's device (lib/engine.ts runs in the
+ * browser); this endpoint is for other clients. Files are never stored.
  */
 export async function POST(request: Request) {
   const form = await request.formData().catch(() => null);
@@ -21,9 +24,10 @@ export async function POST(request: Request) {
       results.push({ fileName: file.name, error: "File is larger than 4 MB" });
       continue;
     }
-    const result = scanBuffer(Buffer.from(await file.arrayBuffer()), file.name, custom);
+    const { cleaned, ...result } = await scanBytes(new Uint8Array(await file.arrayBuffer()), file.name, custom);
     await addScan({
       userId: user?.id ?? null,
+      kind: "file",
       fileName: result.fileName,
       size: result.size,
       sha256: result.sha256,
@@ -31,7 +35,7 @@ export async function POST(request: Request) {
       threats: result.threats,
       durationMs: result.durationMs,
     });
-    results.push(result);
+    results.push({ ...result, cleanedBase64: cleaned ? Buffer.from(cleaned).toString("base64") : undefined });
   }
 
   return json({ results });

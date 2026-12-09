@@ -4,8 +4,9 @@ import Shield3D from "@/components/Shield3D";
 const features = [
   { icon: "🧬", title: "Removes only the virus", text: "We cut out the infected code and give your file back repaired. Your photos, documents and scripts stay yours." },
   { icon: "🛡️", title: "3-layer detection", text: "Known-malware hashes, exact signatures and smart heuristics catch web-shells, droppers, miners and hidden iframes." },
-  { icon: "🔒", title: "Private by design", text: "Files are scanned in memory and thrown away immediately. Nothing is stored or shared." },
-  { icon: "⚡", title: "Instant results", text: "Drag, drop, done. Most files are checked in milliseconds." },
+  { icon: "🔒", title: "Private by design", text: "Scanning happens on your own device. Your files are never uploaded anywhere." },
+  { icon: "💻", title: "Folder & Full Scan", text: "Scan a whole folder, Downloads, Desktop, Documents or a full drive, and auto-clean every infected file in place." },
+  { icon: "💊", title: "Auto-updating remedies", text: "Fresh virus definitions download before every scan, and each threat comes with a clear remedy." },
   { icon: "📊", title: "Your history", text: "Create a free account to keep a record of every scan and every threat removed." },
   { icon: "💸", title: "100% free", text: "No trials, no ads, no credit card. Protection should be for everyone." },
 ];
@@ -19,7 +20,7 @@ const platforms = [
 ];
 
 const steps = [
-  { n: "1", title: "Drop your file", text: "Choose any file up to 4 MB from your computer or phone." },
+  { n: "1", title: "Pick files or folders", text: "Choose files on your phone, or whole folders and drives on your computer." },
   { n: "2", title: "We scan it", text: "Our engine checks it against signatures and behaviour rules." },
   { n: "3", title: "Get it back clean", text: "Download the repaired file. The virus is gone, your data is not." },
 ];

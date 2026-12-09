@@ -1,6 +1,6 @@
-import { json, requireAdmin } from "@/lib/auth";
+﻿import { json, requireAdmin } from "@/lib/auth";
 import { listScans, listSignatures, listUsers } from "@/lib/db";
-import { ENGINE_INFO } from "@/lib/scanner";
+import { ENGINE_INFO } from "@/lib/engine";
 
 export async function GET() {
   if (!(await requireAdmin())) return json({ error: "Admins only" }, 403);

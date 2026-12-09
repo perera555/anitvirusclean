@@ -7,10 +7,12 @@ import { PageTitle, StatCard, StatusBadge, formatBytes } from "@/components/ui";
 
 interface Scan {
   id: string;
+  kind?: "file" | "folder";
   fileName: string;
   size: number;
+  files?: number;
   status: "clean" | "cleaned" | "quarantined";
-  threats: { name: string }[];
+  threats: { name: string; file?: string; removed: boolean }[];
   createdAt: string;
 }
 
@@ -24,10 +26,10 @@ export default function Dashboard() {
       .then((d) => setScans(d.scans));
   }, []);
 
-  const total = scans?.length ?? 0;
-  const removed = scans?.reduce((n, s) => n + (s.status === "cleaned" ? s.threats.length : 0), 0) ?? 0;
+  const total = scans?.reduce((n, s) => n + (s.kind === "folder" ? s.files ?? 0 : 1), 0) ?? 0;
+  const removed = scans?.reduce((n, s) => n + s.threats.filter((t) => t.removed).length, 0) ?? 0;
   const isolated = scans?.filter((s) => s.status === "quarantined").length ?? 0;
-  const protection = total ? Math.round(((total - isolated) / total) * 100) : 100;
+  const protection = scans?.length ? Math.round(((scans.length - isolated) / scans.length) * 100) : 100;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
@@ -73,10 +75,12 @@ export default function Dashboard() {
               <tbody>
                 {scans.map((s) => (
                   <tr key={s.id} className="border-t border-white/5">
-                    <td className="max-w-[220px] truncate p-4 font-medium">{s.fileName}</td>
+                    <td className="max-w-[260px] truncate p-4 font-medium">
+                      {s.kind === "folder" ? `📁 ${s.fileName} · ${(s.files ?? 0).toLocaleString()} files` : s.fileName}
+                    </td>
                     <td className="p-4 text-white/60">{formatBytes(s.size)}</td>
-                    <td className="p-4 font-mono text-xs text-white/70">
-                      {s.threats.map((t) => t.name).join(", ") || "—"}
+                    <td className="max-w-[260px] truncate p-4 font-mono text-xs text-white/70" title={s.threats.map((t) => (t.file ? `${t.file}: ${t.name}` : t.name)).join("\n")}>
+                      {s.threats.length > 2 ? `${s.threats.length} threats` : s.threats.map((t) => t.name).join(", ") || "—"}
                     </td>
                     <td className="p-4">
                       <StatusBadge status={s.status} />

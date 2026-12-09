@@ -41,6 +41,35 @@ export const signatureSchema = z.discriminatedUnion("kind", [
 
 export const deleteSignatureSchema = z.object({ id: z.uuid() });
 
+const severity = z.enum(["low", "medium", "high", "critical"]);
+
+const threatSchema = z.object({
+  name: z.string().max(120),
+  type: z.enum(["signature", "heuristic", "hash"]),
+  severity,
+  description: z.string().max(300),
+  removed: z.boolean(),
+  file: z.string().max(1000).optional(),
+});
+
+export const scanReportSchema = z.object({
+  reports: z
+    .array(
+      z.object({
+        kind: z.enum(["file", "folder"]),
+        fileName: z.string().min(1).max(500),
+        size: z.number().int().nonnegative(),
+        files: z.number().int().nonnegative().optional(),
+        sha256: z.string().regex(/^([a-f0-9]{64})?$/),
+        status: z.enum(["clean", "cleaned", "quarantined"]),
+        threats: z.array(threatSchema).max(1000),
+        durationMs: z.number().int().nonnegative(),
+      }),
+    )
+    .min(1)
+    .max(20),
+});
+
 /** First readable error message from a failed parse. */
 export function firstError(error: z.ZodError) {
   return error.issues[0]?.message ?? "Invalid input";

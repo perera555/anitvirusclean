@@ -23,21 +23,20 @@ export interface User {
   disabled?: boolean;
 }
 
-export type ScanStatus = "clean" | "cleaned" | "quarantined";
-
-export interface Threat {
-  name: string;
-  type: "signature" | "heuristic" | "hash";
-  severity: "low" | "medium" | "high" | "critical";
-  description: string;
-  removed: boolean;
-}
+import type { ScanStatus, Threat } from "./engine";
+export type { ScanStatus, Threat };
 
 export interface ScanRecord {
   id: string;
   userId: string | null;
+  /** "file" = single file; "folder" = summary of a folder / full scan. */
+  kind?: "file" | "folder";
+  /** File name, or folder name(s) for folder scans. */
   fileName: string;
+  /** Bytes scanned. */
   size: number;
+  /** Number of files scanned (folder scans). */
+  files?: number;
   sha256: string;
   status: ScanStatus;
   threats: Threat[];

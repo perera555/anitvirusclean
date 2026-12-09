@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Nav />
           <main className="flex-1">{children}</main>
           <footer className="border-t border-white/5 py-6 text-center text-xs text-white/40">
-            VirusGuard 2026 · Free forever · Files are scanned in memory and never stored
+            VirusGuard 2026 · Free forever · Files are scanned on your device and never uploaded
           </footer>
         </UserProvider>
       </body>

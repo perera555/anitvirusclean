@@ -11,7 +11,7 @@ interface Stats {
   engine: { version: string; signatures: number; heuristics: number };
   topThreats: { name: string; count: number }[];
   days: { day: string; scans: number; threats: number }[];
-  recentScans: { id: string; fileName: string; status: "clean" | "cleaned" | "quarantined"; userId: string | null; createdAt: string; threats: { name: string }[] }[];
+  recentScans: { id: string; kind?: "file" | "folder"; files?: number; fileName: string; status: "clean" | "cleaned" | "quarantined"; userId: string | null; createdAt: string; threats: { name: string }[] }[];
 }
 interface AdminUser { id: string; name: string; email: string; role: "user" | "admin"; disabled: boolean; scans: number; createdAt: string }
 interface Sig { id: string; name: string; kind: "text" | "sha256"; value: string; severity: Severity }
@@ -141,9 +141,9 @@ export default function AdminPage() {
               <tbody>
                 {stats.recentScans.map((s) => (
                   <tr key={s.id} className="border-t border-white/5">
-                    <td className="max-w-[220px] truncate p-4">{s.fileName}</td>
+                    <td className="max-w-[260px] truncate p-4">{s.kind === "folder" ? `📁 ${s.fileName} · ${(s.files ?? 0).toLocaleString()} files` : s.fileName}</td>
                     <td className="p-4 text-white/50">{s.userId ? users.find((u) => u.id === s.userId)?.email ?? "user" : "guest"}</td>
-                    <td className="p-4 font-mono text-xs">{s.threats.map((t) => t.name).join(", ") || "—"}</td>
+                    <td className="max-w-[260px] truncate p-4 font-mono text-xs">{s.threats.length > 2 ? `${s.threats.length} threats` : s.threats.map((t) => t.name).join(", ") || "—"}</td>
                     <td className="p-4"><StatusBadge status={s.status} /></td>
                     <td className="whitespace-nowrap p-4 text-white/50">{new Date(s.createdAt).toLocaleString()}</td>
                   </tr>
