@@ -141,6 +141,18 @@ body {
 .pulse-dot { animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
 
+/* Legal documents */
+.legal-prose { line-height: 1.7; color: rgba(230,241,255,.82); }
+.legal-prose h1 { font-size: 2rem; font-weight: 800; color: #fff; }
+.legal-prose h2 { margin-top: 2rem; font-size: 1.2rem; font-weight: 700; color: var(--cyan); }
+.legal-prose p, .legal-prose ul, .legal-prose table { margin-top: .75rem; }
+.legal-prose ul { list-style: disc; padding-left: 1.4rem; }
+.legal-prose a { color: var(--cyan); text-decoration: underline; }
+.legal-prose .meta { font-size: .8rem; color: rgba(255,255,255,.45); }
+.legal-prose table { width: 100%; border-collapse: collapse; font-size: .875rem; display: block; overflow-x: auto; }
+.legal-prose th, .legal-prose td { border: 1px solid rgba(255,255,255,.1); padding: .5rem .75rem; text-align: left; vertical-align: top; }
+.legal-prose th { background: rgba(255,255,255,.05); color: #fff; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

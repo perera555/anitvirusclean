@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import Nav from "@/components/Nav";
+import { LEGAL_DOCS } from "@/lib/legal";
 import { UserProvider } from "@/components/useUser";
 import "./globals.css";
 
@@ -37,6 +39,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Nav />
           <main className="flex-1">{children}</main>
           <footer className="border-t border-white/5 py-6 text-center text-xs text-white/40">
+            <nav className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+              {LEGAL_DOCS.map((d) => (
+                <Link key={d.slug} href={`/legal/${d.slug}`} className="hover:text-white">
+                  {d.title}
+                </Link>
+              ))}
+            </nav>
             VirusGuard 2026 · Free forever · Files are scanned on your device and never uploaded
           </footer>
         </UserProvider>
